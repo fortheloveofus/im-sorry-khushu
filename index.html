@@ -418,7 +418,7 @@ async function sendToMaharaj() {
     fd.append("_captcha", "false");
     fd.append("message", "Khushi signed The Agreement on " + $("#date").textContent + ". The signed PDF is attached.");
     fd.append("attachment", new File([makePDF()], "The-Agreement-signed.pdf", { type: "application/pdf" }));
-    await fetch("https://formsubmit.co/" + MAHARAJ_EMAIL, {enctype: "multipart/form-data", body: fd, mode: "no-cors" });
+    await fetch("https://formsubmit.co/" + MAHARAJ_EMAIL, {method: "POST", body: fd, mode: "no-cors" });
     btn.textContent = "Sent";
     $("#end").classList.add("open"); if (!still) dust();
   } catch (e) {
