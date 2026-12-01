@@ -156,7 +156,7 @@ h1,h2{line-height:1.08;text-transform:uppercase;font-size:clamp(1.6rem,6.5vw,2.2
     <svg class="band"><rect width="100%" height="100%" fill="url(#bud)"/></svg>
     <div class="body">
       <p class="dev">मेरी रानी</p>
-      <img src="queen.png" width="190" alt="Queen">
+        <img src="queen.png" width="190"></svg>
       <h1>For my Queen</h1>
       <p>Some things are made with care. This one was made with pure love.</p>
       <button class="btn" data-go="music">Enter</button>
@@ -236,8 +236,8 @@ h1,h2{line-height:1.08;text-transform:uppercase;font-size:clamp(1.6rem,6.5vw,2.2
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ===== EDIT THESE ===== */
-const CODE = "1909";
-const PDF_ENDPOINT = "https://YOUR-WORKER-URL.workers.dev"; // Worker URL that emails the PDF attachment
+const CODE = "1909"; // the 4-digit secret code
+const MAHARAJ_EMAIL = "mahadevshenil@gmail.com"; // the email address that receives the signed PDF, e.g. "you@gmail.com"
 const INTRO = "This agreement is made between Khushi, the Queen, and the one who adores her.";
 const CLAUSES = [
   "She shall remain his favourite person, today and always.",
@@ -247,6 +247,7 @@ const CLAUSES = [
   "She shall always abide by him, and he shall always deserve it."
 ];
 const END = "In return, he promises to love her without conditions, for as long as time allows.";
+/* Songs play from YouTube. To add one, paste the ID from its link: youtube.com/watch?v=THIS_PART */
 const SONGS = [
   { title: "Perfect",      artist: "Ed Sheeran",                     id: "2Vv-BfVoq4g" },
   { title: "Golden Brown", artist: "The Stranglers",                 id: "UZJFFStQemI" },
@@ -361,7 +362,7 @@ function fit() {
   ink = 0; $("#sigwrap").classList.remove("signed"); $("#finish").disabled = true; $("#finish").textContent = "Send to Maharaj";
 }
 function openContract() {
-  $("#date").textContent = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  $("#date").textContent = new Date().toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
   fit();
 }
 function at(e) { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
@@ -377,8 +378,8 @@ cv.onpointermove = e => {
 cv.onpointerup = cv.onpointercancel = () => { inking = false; };
 $("#clear").onclick = fit;
 
-/* pdf + email delivery */
-function makePDFBlob() {
+/* ending */
+function makePDF() {
   const d = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
   const W = 210, M = 24;
   d.setFillColor(241, 227, 195); d.rect(0, 0, W, 297, "F");
@@ -406,52 +407,25 @@ function makePDFBlob() {
   d.text("With pure love, always.", W / 2, 270, { align: "center" });
   return d.output("blob");
 }
-
-function blobToBase64(blob) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      const result = String(reader.result || "");
-      resolve(result.split(",")[1] || "");
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(blob);
-  });
-}
-
 async function sendToMaharaj() {
   const btn = $("#finish"), note = $("#sendnote");
   note.textContent = "";
-  btn.disabled = true;
-  btn.textContent = "Sending…";
-
+  if (!MAHARAJ_EMAIL) { note.textContent = "Add the email address in the script first."; return; }
+  btn.disabled = true; btn.textContent = "Sending…";
   try {
-    const signedDate = $("#date").textContent;
-    const pdfBlob = makePDFBlob();
-    const pdfBase64 = await blobToBase64(pdfBlob);
-
-    const res = await fetch(PDF_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        filename: "The-Agreement-signed.pdf",
-        signedDate,
-        pdfBase64
-      })
-    });
-    const data = await res.json();
-    if (!res.ok || !data.ok) throw new Error("Delivery failed");
-
+    const fd = new FormData();
+    fd.append("_subject", "Khushi signed The Agreement");
+    fd.append("_captcha", "false");
+    fd.append("message", "Khushi signed The Agreement on " + $("#date").textContent + ". The signed PDF is attached.");
+    fd.append("attachment", new File([makePDF()], "The-Agreement-signed.pdf", { type: "application/pdf" }));
+    await fetch("https://formsubmit.co/" + MAHARAJ_EMAIL, {method: "POST", body: fd, mode: "no-cors" });
     btn.textContent = "Sent";
-    $("#end").classList.add("open");
-    if (!still) dust();
+    $("#end").classList.add("open"); if (!still) dust();
   } catch (e) {
-    btn.disabled = false;
-    btn.textContent = "Send to Maharaj";
+    btn.disabled = false; btn.textContent = "Send to Maharaj";
     note.textContent = "Couldn't send just now. Check the connection and try again.";
   }
 }
-
 $("#finish").onclick = sendToMaharaj;
 $("#close").onclick = () => $("#end").classList.remove("open");
 function dust() {
