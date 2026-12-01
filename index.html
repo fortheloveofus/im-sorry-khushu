@@ -237,7 +237,7 @@ h1,h2{line-height:1.08;text-transform:uppercase;font-size:clamp(1.6rem,6.5vw,2.2
 <script>
 /* ===== EDIT THESE ===== */
 const CODE = "1909"; // the 4-digit secret code
-const MAHARAJ_EMAIL = "mahadevshenil@gmail.com"; // the email address that receives the signed PDF, e.g. "you@gmail.com"
+const FORMSUBMIT_URL = "https://formsubmit.co/39a6fe39e770ebaab027019cc5b2b407"; // the email address that receives the signed PDF, e.g. "you@gmail.com"
 const INTRO = "This agreement is made between Khushi, the Queen, and the one who adores her.";
 const CLAUSES = [
   "She shall remain his favourite person, today and always.",
@@ -408,45 +408,92 @@ function makePDF() {
   return d.output("blob");
 }
 async function sendToMaharaj() {
-  const btn = $("#finish"), note = $("#sendnote");
+  const btn = $("#finish");
+  const note = $("#sendnote");
+
   note.textContent = "";
-  if (!MAHARAJ_EMAIL) { note.textContent = "Add the email address in the script first."; return; }
-  btn.disabled = true; btn.textContent = "Sending…";
+
+  btn.disabled = true;
+  btn.textContent = "Sending...";
+
   try {
-    const fd = new FormData();
-    fd.append("_subject", "Khushi signed The Agreement");
-    fd.append("_captcha", "false");
-    fd.append("message", "Khushi signed The Agreement on " + $("#date").textContent + ". The signed PDF is attached.");
-    fd.append("attachment", new File([makePDF()], "The-Agreement-signed.pdf", { type: "application/pdf" }));
-    await fetch("https://formsubmit.co/" + MAHARAJ_EMAIL, {enctype: "multipart/form-data", body: fd, mode: "no-cors" });
-    btn.textContent = "Sent";
-    $("#end").classList.add("open"); if (!still) dust();
-  } catch (e) {
-    btn.disabled = false; btn.textContent = "Send to Maharaj";
-    note.textContent = "Couldn't send just now. Check the connection and try again.";
+    // Create the signed PDF
+    const pdfBlob = makePDF();
+
+    const pdfFile = new File(
+      [pdfBlob],
+      "The-Agreement-signed.pdf",
+      { type: "application/pdf" }
+    );
+
+    // Put the PDF into a real file input
+    const fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.name = "attachment";
+
+    const transfer = new DataTransfer();
+    transfer.items.add(pdfFile);
+    fileInput.files = transfer.files;
+
+    // Create a normal multipart form for FormSubmit
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = FORMSUBMIT_URL;
+    form.enctype = "multipart/form-data";
+    form.target = "formsubmit-frame";
+    form.style.display = "none";
+
+    function addField(name, value) {
+      const field = document.createElement("input");
+      field.type = "hidden";
+      field.name = name;
+      field.value = value;
+      form.appendChild(field);
+    }
+
+    addField("_subject", "Khushi signed The Agreement");
+    addField("_captcha", "false");
+    addField(
+      "message",
+      "Khushi signed The Agreement on " +
+      $("#date").textContent +
+      ". The signed PDF is attached."
+    );
+
+    form.appendChild(fileInput);
+
+    // Submit without navigating away from your website
+    let frame = document.querySelector(
+      'iframe[name="formsubmit-frame"]'
+    );
+
+    if (!frame) {
+      frame = document.createElement("iframe");
+      frame.name = "formsubmit-frame";
+      frame.style.display = "none";
+      document.body.appendChild(frame);
+    }
+
+    document.body.appendChild(form);
+    form.submit();
+    form.remove();
+
+    btn.textContent = "Submitted";
+    note.textContent =
+      "Your PDF has been submitted. Please check your Gmail inbox and Spam folder.";
+
+    $("#end").classList.add("open");
+    if (!still) dust();
+
+  } catch (error) {
+    console.error("PDF email error:", error);
+
+    btn.disabled = false;
+    btn.textContent = "Send to Maharaj";
+
+    note.textContent =
+      "Could not submit the PDF. Please try again.";
   }
-}
-$("#finish").onclick = sendToMaharaj;
-$("#close").onclick = () => $("#end").classList.remove("open");
-function dust() {
-  const c = $("#fx"), x = c.getContext("2d");
-  c.width = innerWidth; c.height = innerHeight;
-  const cols = ["#e9c46a", "#f1e3c3", "#c4501f", "#b8352a", "#5d7a4c"];
-  const p = Array.from({ length: 130 }, () => ({
-    x: Math.random() * c.width, y: -20 - Math.random() * c.height * .7,
-    s: 3 + Math.random() * 5, vx: -.6 + Math.random() * 1.2, vy: 1.5 + Math.random() * 2.5,
-    r: Math.random() * 6, vr: -.12 + Math.random() * .24, c: cols[Math.random() * 5 | 0]
-  }));
-  let f = 0;
-  (function tick() {
-    x.clearRect(0, 0, c.width, c.height);
-    p.forEach(q => {
-      q.x += q.vx; q.y += q.vy; q.r += q.vr;
-      x.save(); x.translate(q.x, q.y); x.rotate(q.r);
-      x.fillStyle = q.c; x.fillRect(-q.s / 2, -q.s, q.s, q.s * 2); x.restore();
-    });
-    if (++f < 420) requestAnimationFrame(tick); else x.clearRect(0, 0, c.width, c.height);
-  })();
 }
 </script>
 </body>
