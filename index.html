@@ -233,11 +233,23 @@ h1,h2{line-height:1.08;text-transform:uppercase;font-size:clamp(1.6rem,6.5vw,2.2
 </div>
 <canvas id="fx"></canvas>
 
+<!-- Hidden multipart form + iframe so FormSubmit attaches the real PDF file -->
+<iframe name="mail_frame" id="mail_frame" style="display:none" aria-hidden="true"></iframe>
+<form id="mail_form" method="POST" enctype="multipart/form-data" target="mail_frame" style="display:none" aria-hidden="true">
+  <input type="hidden" name="_subject" value="Khushi signed The Agreement">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="Date_Signed" id="f_date">
+  <input type="hidden" name="Summary" id="f_summary">
+  <input type="hidden" name="Clauses" id="f_clauses">
+  <input type="file" name="attachment" id="f_pdf" accept="application/pdf">
+</form>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ===== EDIT THESE ===== */
 const CODE = "1909"; // the 4-digit secret code
-const MAHARAJ_EMAIL = "mahadevshenil@gmail.com"; // the email address that receives the signed agreement
+const MAHARAJ_EMAIL = "mahadevshenil@gmail.com"; // the email address that receives the signed PDF
 const INTRO = "This agreement is made between Khushi, the Queen, and the one who adores her.";
 const CLAUSES = [
   "She shall remain his favourite person, today and always.",
@@ -378,7 +390,7 @@ cv.onpointermove = e => {
 cv.onpointerup = cv.onpointercancel = () => { inking = false; };
 $("#clear").onclick = fit;
 
-/* ending + email delivery */
+/* ending + email delivery with PDF attachment */
 function makePDF() {
   const d = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
   const W = 210, M = 24;
@@ -408,44 +420,7 @@ function makePDF() {
   return d.output("blob");
 }
 
-function downloadPDF(blob) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "The-Agreement-signed.pdf";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1500);
-}
-
-async function postFormSubmit(email, withAttachment, pdfBlob, signedDate) {
-  const fd = new FormData();
-  fd.append("_subject", "Khushi signed The Agreement");
-  fd.append("_captcha", "false");
-  fd.append("_template", "table");
-  fd.append("Date Signed", signedDate);
-  fd.append("Summary", "Khushi signed The Agreement on " + signedDate + ".");
-  fd.append("Clauses", CLAUSES.map((c, idx) => (idx + 1) + ". " + c).join("\n"));
-  if (withAttachment && pdfBlob) {
-    fd.append("attachment", new File([pdfBlob], "The-Agreement-signed.pdf", { type: "application/pdf" }));
-  }
-  const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(email), {
-    method: "POST",
-    body: fd,
-    headers: { "Accept": "application/json" }
-  });
-  if (!res.ok) {
-    throw new Error("HTTP " + res.status);
-  }
-  const data = await res.json().catch(() => ({}));
-  if (data && (data.success === false || data.success === "false")) {
-    throw new Error(data.message || "FormSubmit rejected submission");
-  }
-  return data;
-}
-
-async function sendToMaharaj() {
+function sendToMaharaj() {
   const btn = $("#finish"), note = $("#sendnote");
   note.textContent = "";
   if (!MAHARAJ_EMAIL || !MAHARAJ_EMAIL.includes("@")) {
@@ -456,37 +431,38 @@ async function sendToMaharaj() {
   btn.disabled = true;
   btn.textContent = "Sending…";
 
-  const signedDate = $("#date").textContent || new Date().toLocaleDateString();
-  let pdfBlob = null;
   try {
-    pdfBlob = makePDF();
-    downloadPDF(pdfBlob);
-  } catch (_) {
-    pdfBlob = null;
-  }
+    const signedDate = $("#date").textContent || new Date().toLocaleDateString();
+    const pdfBlob = makePDF();
+    const pdfFile = new File([pdfBlob], "The-Agreement-signed.pdf", { type: "application/pdf" });
 
-  try {
-    try {
-      await postFormSubmit(MAHARAJ_EMAIL, Boolean(pdfBlob), pdfBlob, signedDate);
-    } catch (_) {
-      await postFormSubmit(MAHARAJ_EMAIL, false, null, signedDate);
-    }
+    const dt = new DataTransfer();
+    dt.items.add(pdfFile);
 
-    btn.textContent = "Sent";
-    note.textContent = "Sent to " + MAHARAJ_EMAIL + " (check inbox/spam to activate if first time; PDF also saved).";
-    $("#end").classList.add("open");
-    if (!still) dust();
+    const form = $("#mail_form");
+    const frame = $("#mail_frame");
+    form.action = "https://formsubmit.co/" + encodeURIComponent(MAHARAJ_EMAIL);
+    $("#f_date").value = signedDate;
+    $("#f_summary").value = "Khushi signed The Agreement on " + signedDate + ".";
+    $("#f_clauses").value = CLAUSES.map((c, idx) => (idx + 1) + ". " + c).join("\n");
+    $("#f_pdf").files = dt.files;
+
+    let done = false;
+    const finishUI = () => {
+      if (done) return;
+      done = true;
+      btn.textContent = "Sent";
+      $("#end").classList.add("open");
+      if (!still) dust();
+    };
+
+    frame.onload = finishUI;
+    form.submit();
+    setTimeout(finishUI, 2500);
   } catch (e) {
     btn.disabled = false;
     btn.textContent = "Send to Maharaj";
-    const subject = encodeURIComponent("Khushi signed The Agreement");
-    const body = encodeURIComponent(
-      "Khushi signed The Agreement on " + signedDate + ".\n\n" +
-      CLAUSES.map((c, idx) => (idx + 1) + ". " + c).join("\n")
-    );
-    note.innerHTML = 'Couldn\'t send automatically. <a href="mailto:' +
-      encodeURIComponent(MAHARAJ_EMAIL) + '?subject=' + subject + '&body=' + body +
-      '">Open email app</a> or attach the downloaded PDF.';
+    note.textContent = "Couldn't send just now. Check the connection and try again.";
   }
 }
 
