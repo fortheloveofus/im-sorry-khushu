@@ -79,6 +79,31 @@ h1,h2{line-height:1.08;text-transform:uppercase;font-size:clamp(1.6rem,6.5vw,2.2
 .paper ol{padding-left:1.3rem;margin:.9rem 0}
 .paper li{margin-top:.45rem;padding-left:.2rem}
 .paper li::marker{color:var(--red);font-weight:600}
+.paper{max-width:min(42rem,100%);overflow-wrap:anywhere}
+.paper .pc{min-width:0}
+.paper p{font-size:1rem;line-height:1.72;overflow-wrap:anywhere}
+.paper .contract-title{font:400 clamp(1.65rem,5vw,2.1rem)/1.15 "Rozha One",Georgia,serif;text-align:center;color:var(--maroon);margin:.6rem 0 .35rem}
+.paper .contract-subtitle{text-align:center;font-style:italic;color:#6b3028;margin-bottom:1.2rem}
+.paper .contract-heading{font:400 1.25rem/1.25 "Rozha One",Georgia,serif;color:var(--maroon);margin:1.45rem 0 .55rem;padding-bottom:.3rem;border-bottom:1px solid rgba(74,13,24,.28)}
+.paper .contract-final{text-align:center;font-weight:600;color:var(--maroon);margin:1.2rem 0}
+.letter-copy .to{margin-bottom:.8rem}
+.letter-copy p{margin-top:.9rem}
+.letter-copy .sign{margin-top:1.5rem}
+.contract-copy p{margin-top:.55rem}
+.contract-copy .dev{margin-bottom:.6rem}
+#sigwrap{width:100%;min-width:0}
+#finish{max-width:100%;text-align:center}
+#sendnote{max-width:min(42rem,100%);overflow-wrap:anywhere}
+@media(max-width:480px){
+  .scene{padding:1rem .65rem;gap:1rem;justify-content:flex-start}
+  .paper{width:100%;padding:0 1rem}
+  .band{width:calc(100% + 2rem);margin:0 -1rem}
+  .pc{padding:1.1rem 0}
+  .paper p{font-size:.96rem;line-height:1.65}
+  .paper .contract-heading{font-size:1.12rem}
+  .btn{max-width:100%;padding:.65rem 1.1rem}
+  #sigwrap{height:110px}
+}
 #sigwrap{position:relative;height:120px;margin-top:1.1rem;border-bottom:1.5px solid #3b1a14}
 #sig{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
 #sigwrap .ph{position:absolute;left:0;bottom:.5rem;opacity:.55;font-size:.9rem;pointer-events:none;transition:opacity .2s}
@@ -168,41 +193,144 @@ h1,h2{line-height:1.08;text-transform:uppercase;font-size:clamp(1.6rem,6.5vw,2.2
 </div>
 </section>
 
-<!-- 4. LETTER -->
+<!-- 4. APOLOGY LETTER -->
 <section class="scene" id="letter">
 <div class="paper">
 <svg class="band"><rect width="100%" height="100%" fill="url(#bud)"/></svg>
-<div class="pc">
+<div class="pc letter-copy">
 <p class="dev">चिट्ठी</p>
-<p class="to">My Queen,</p>
-<p>There is a quiet grace in the way you carry yourself, and a strength in your softness that I admire more with every day. You turn ordinary moments into something worth remembering.</p>
-<p>I don't love you loudly, or for a season. I love you the steady way, the kind that stays, that chooses you again each morning. Whatever I build, I want it to be a place where you are respected, protected and adored.</p>
-<p>A queen is not made by a crown, but by how she makes others feel. You make me feel at home.</p>
-<p class="sign">Yours, always.</p>
+<p class="to">To my favourite girl, my Queen ❤️</p>
+<p>My love,</p>
+<p>I don't know where to begin, but I know that I never want you to go to sleep with a heavy heart because of me.</p>
+<p>I'm sorry. For the moments I made you upset, for the times I didn't understand what you were feeling, for the words I should have chosen more carefully, and for the times I could have loved you a little better than I did.</p>
+<p>I know that saying sorry doesn't magically make everything okay. I know that sometimes you need more than words. You need patience, reassurance, understanding, and someone who makes you feel safe even when everything feels a little messy. I want to be that person for you.</p>
+<p>Please never feel like you have to hide your sadness from me, pretend to be happy, or act like everything is okay just to keep me comfortable. I want all of you. The happy you, the sleepy you, the grumpy you, the overthinking you, the dramatic you, the quiet you, and even the version of you that doesn't know what's wrong but just needs a hug.</p>
+<p>You don't have to be perfect around me, baby. You don't have to have the right words. You don't even have to explain everything immediately. Sometimes you can just sit with me, hold my hand, and let me remind you that you're not alone.</p>
+<p>I may not get everything right every single time, but I promise I'll keep learning you. I'll keep choosing you. I'll keep trying to understand your heart instead of simply trying to win an argument.</p>
+<p>I never want my ego to be bigger than my love for you. I'd rather fix things with you than spend a single day being right without you.</p>
+<p>And please remember something: you're not difficult to love. You're not too much. Your feelings aren't a burden. You are a whole little universe, and I feel ridiculously lucky that I get to be a part of it.</p>
+<p>I love your smile, your little moods, your random talks, your silly moments, your beautiful heart, and all the tiny things you probably don't even realise I notice.</p>
+<p>If I could make one promise, it would be this: even on the days when loving each other takes a little more effort, I want us to keep reaching for each other.</p>
+<p>I'm sorry, my Queen. I love you more than my words can properly explain.</p>
+<p>Now come here. You owe me one very long hug. And maybe seventeen kisses. Okay, twenty. ❤️</p>
+<p class="sign">Yours, with all my heart,<br>Your forever person. ❤️</p>
 </div>
 <svg class="band"><rect width="100%" height="100%" fill="url(#bud)"/></svg>
 </div>
-<button class="btn" data-go="contract">Continue</button>
+<button class="btn" data-go="contract">One more thing, my Queen…</button>
 </section>
 
-<!-- 5. CONTRACT -->
+<!-- 5. THE ROYAL AGREEMENT -->
 <section class="scene" id="contract">
 <div class="paper">
 <svg class="band"><rect width="100%" height="100%" fill="url(#bud)"/></svg>
-<div class="pc">
+<div class="pc contract-copy" id="contract-copy">
 <p class="dev">इकरारनामा</p>
-<h2>The Agreement</h2>
-<p>Please read carefully, my Queen.</p>
-<p id="c-intro"></p>
-<ol id="c-list"></ol>
-<p id="c-end"></p>
-<div id="sigwrap"><canvas id="sig" aria-label="Signature area"></canvas><span class="ph">Sign here</span></div>
-<div class="meta"><span id="date"></span><button class="link" id="clear">Clear</button></div>
+<p class="contract-title">THE ROYAL AGREEMENT</p>
+<p class="contract-subtitle">A lifelong contract between my Queen and her favourite human ❤️</p>
+<p>This agreement is lovingly made between:</p>
+<p><strong>The Queen:</strong> The prettiest girl in the universe, also known as my favourite headache, my happiness and my future wife.</p>
+<p><strong>The Future Husband:</strong> The boy who has officially lost his heart, has no intention of getting it back, and would happily spend forever annoying her.</p>
+<p>Both parties hereby agree to the following terms and conditions.</p>
+
+<p class="contract-heading">ARTICLE I — THE BIG FOREVER PROMISE 💍</p>
+<p>1. You will marry me. No ifs, no buts, no unnecessary negotiations. (Okay, we'll discuss the wedding menu.)</p>
+<p>2. You will let me be your husband, your best friend, your personal comedian and your favourite person to annoy.</p>
+<p>3. We will dream about our future together, including our home, our adventures, our little traditions and all the ordinary days that will become extraordinary because we're together.</p>
+<p>4. We will choose each other, not just on the easy days but on the difficult ones too.</p>
+<p>5. You agree to grow old with me, provided I am still allowed to flirt with you when we're eighty.</p>
+
+<p class="contract-heading">ARTICLE II — MOOD MANAGEMENT DEPARTMENT 🥺</p>
+<p>6. You promise to tell me when your mood is off instead of making me solve a 500-piece emotional puzzle.</p>
+<p>7. If you don't know what's wrong, that's okay. Just tell me you aren't feeling okay.</p>
+<p>8. You are allowed to have bad days. You are not required to smile 24/7.</p>
+<p>9. I promise to listen before giving advice, unless you specifically request my world-famous and occasionally useless solutions.</p>
+<p>10. If you need space, I will respect it. But please don't forget that I'm always here when you're ready.</p>
+<p>11. Random hugs, forehead kisses and reassurance shall be provided whenever reasonably requested.</p>
+
+<p class="contract-heading">ARTICLE III — THE BE YOURSELF ACT 🌷</p>
+<p>12. You must be completely yourself around me.</p>
+<p>13. No pretending to be okay, no hiding your silly side, no being embarrassed about your weird little habits.</p>
+<p>14. You can be childish, dramatic, sleepy, goofy, talkative, quiet, clingy or anything in between.</p>
+<p>15. You never have to earn my affection by being perfect.</p>
+<p>16. You are allowed to cry, laugh loudly, sing terribly, dance ridiculously and tell me the same story seventeen times.</p>
+<p>17. I promise to love the real you, not some imaginary version of you.</p>
+
+<p class="contract-heading">ARTICLE IV — LOVE ME, PLEASEEEE ❤️</p>
+<p>18. You shall love meeeee. With extra E's. This is a very serious clause.</p>
+<p>19. You shall occasionally remind me that I am handsome, even when I look like I just woke up from a 400-year sleep.</p>
+<p>20. Random "I miss you" messages are strongly encouraged.</p>
+<p>21. Random kisses are compulsory whenever we're together and both want them.</p>
+<p>22. You shall hold my hand while walking, even if we're only going to buy groceries.</p>
+<p>23. You shall never underestimate the healing power of a goodnight message.</p>
+<p>24. You must allow me to look at you sometimes and silently think, "How did I get so lucky?"</p>
+
+<p class="contract-heading">ARTICLE V — THE LITTLE THINGS 🧸</p>
+<p>25. We shall share food, but stealing the last bite requires a formal apology and compensation.</p>
+<p>26. We shall send each other random pictures, memes, songs and things that remind us of each other.</p>
+<p>27. We shall have our own silly jokes that nobody else understands.</p>
+<p>28. We shall celebrate tiny achievements like they are international awards.</p>
+<p>29. We shall make time for dates, even if the date is just sitting together and doing absolutely nothing.</p>
+<p>30. We shall take pictures, make memories and collect little moments like treasures.</p>
+<p>31. We shall never stop flirting with each other, even after marriage.</p>
+<p>32. You shall tolerate my terrible jokes. I shall tolerate your dramatic reactions. This is called teamwork.</p>
+
+<p class="contract-heading">ARTICLE VI — WHEN THINGS GET DIFFICULT 🫶</p>
+<p>33. We shall not treat each other as enemies during disagreements.</p>
+<p>34. No deliberately hurting each other just to win an argument.</p>
+<p>35. We shall communicate honestly instead of expecting mind-reading.</p>
+<p>36. We shall apologise when we're wrong and forgive without keeping a scoreboard.</p>
+<p>37. We shall respect each other's boundaries, feelings, dreams and individuality.</p>
+<p>38. We shall remember that it is us against the problem, never me against you.</p>
+<p>39. Even when we need time to cool down, we shall return to the conversation with kindness.</p>
+
+<p class="contract-heading">ARTICLE VII — THE FOREVER CLAUSES 🌙</p>
+<p>40. I promise to keep making you feel special, even when life becomes routine.</p>
+<p>41. I promise to celebrate your successes as if they were my own.</p>
+<p>42. I promise to stand beside you when you're scared and cheer for you when you're brave.</p>
+<p>43. I promise to make you laugh when I can, listen when you need it and hold you when words aren't enough.</p>
+<p>44. I promise that your dreams will always matter to me.</p>
+<p>45. I promise to keep discovering new things to love about you.</p>
+<p>46. I promise to choose you in the little everyday ways, not just in grand romantic moments.</p>
+<p>47. I promise to keep dating you even after you're officially my wife.</p>
+<p>48. I promise that no matter how old we get, I'll still look at you like the girl who stole my heart.</p>
+
+<p class="contract-heading">ARTICLE VIII — ADDITIONAL CUTE CONDITIONS 🎀</p>
+<p>49. At least one completely unnecessary compliment shall be delivered daily.</p>
+<p>50. You are entitled to unlimited forehead kisses.</p>
+<p>51. You may request cuddles at any reasonable or unreasonable hour.</p>
+<p>52. I reserve the right to randomly say "I love you" in the middle of absolutely unrelated conversations.</p>
+<p>53. We shall have a secret little celebration for our special dates.</p>
+<p>54. We shall make a bucket list and slowly tick things off together.</p>
+<p>55. We shall always find reasons to laugh, even if the reason is how silly we both are.</p>
+<p>56. You shall remain my favourite notification.</p>
+<p>57. I shall remain your personal supporter, biggest fan and permanent admirer.</p>
+
+<p class="contract-heading">THE FINAL DECLARATION</p>
+<p>My Queen,</p>
+<p>This agreement is not about controlling you or making you promise to be perfect. It is about two people choosing to love, respect, understand and grow with each other.</p>
+<p>I don't expect every day to be a fairytale. I just want us to make a beautiful life out of all the ordinary, messy, funny, difficult and wonderful days we get.</p>
+<p>I want the random mornings, the sleepy conversations, the silly arguments, the long hugs, the adventures, the quiet evenings and the future we haven't even imagined yet.</p>
+<p>I want to be there when you achieve your dreams, when you need comfort, when you feel lost, and when you are so happy that you can't stop smiling.</p>
+<p>And most importantly, I want you to know that you can always be yourself with me.</p>
+<p><strong>My favourite decision will always be choosing you.</strong></p>
+
+<p class="contract-heading">SIGNED, SEALED &amp; FULL OF LOVE</p>
+<p><strong>The Queen:</strong> __________________________</p>
+<p><strong>The Boy Who Wants To Marry Her:</strong> __________________________</p>
+<p><strong>Date:</strong> <span id="date"></span></p>
+<p><strong>Official Witness:</strong> Cupid (currently unavailable because he's busy shipping us).</p>
+<p><strong>VALIDITY:</strong> This agreement is intended to last a lifetime, renewed every morning with love, kindness, patience and approximately one million kisses.</p>
+<p class="contract-final">FINAL STATUS: IN LOVE. EXTREMELY IN LOVE. HOPELESSLY IN LOVE.</p>
+<p class="sign">P.S. Queen, please sign here. Your future husband is waiting. And yes, he loves you more than yesterday. But less than tomorrow. ❤️</p>
+
+<div id="sigwrap"><canvas id="sig" aria-label="Signature area"></canvas><span class="ph">Sign here, my Queen</span></div>
+<div class="meta"><span>Her signature</span><button class="link" id="clear" type="button">Clear signature</button></div>
 </div>
 <svg class="band"><rect width="100%" height="100%" fill="url(#bud)"/></svg>
 </div>
-<button class="btn" id="finish" disabled>Send to Maharaj</button>
-<p class="note" id="sendnote" role="status"></p>
+<button class="btn" id="finish" disabled>Send signed agreement to Maharaj</button>
+<p class="note" id="sendnote" role="status" aria-live="polite"></p>
 </section>
 
 <!-- ENDING POP-UP -->
@@ -238,16 +366,7 @@ h1,h2{line-height:1.08;text-transform:uppercase;font-size:clamp(1.6rem,6.5vw,2.2
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ===== EDIT THESE ===== */
-const CODE = "1909"; // the 4-digit secret code
-const INTRO = "This agreement is made between Khushi, the Queen, and the one who adores her.";
-const CLAUSES = [
-  "She shall remain his favourite person, today and always.",
-  "She shall stay by his side through the good chapters and the difficult ones.",
-  "She shall share the last bite of every dessert, without negotiation.",
-  "She shall tell him when he is being silly, and forgive him a little faster than he deserves.",
-  "She shall always abide by him, and he shall always deserve it."
-];
-const END = "In return, he promises to love her without conditions, for as long as time allows.";
+const CODE = "1909"; // change the 4-digit secret code if you wish
 const SONGS = [
   { title: "Perfect", artist: "Ed Sheeran", id: "2Vv-BfVoq4g" },
   { title: "Golden Brown", artist: "The Stranglers", id: "UZJFFStQemI" },
@@ -349,9 +468,6 @@ tag.src = "https://www.youtube.com/iframe_api";
 document.head.appendChild(tag);
 
 /* contract + signature */
-$("#c-intro").textContent = INTRO;
-$("#c-end").textContent = END;
-CLAUSES.forEach(c => { const l = document.createElement("li"); l.textContent = c; $("#c-list").appendChild(l); });
 const cv = $("#sig"), cx = cv.getContext("2d");
 let inking = false, ink = 0;
 
@@ -379,33 +495,97 @@ cv.onpointermove = e => {
 cv.onpointerup = cv.onpointercancel = () => { inking = false; };
 $("#clear").onclick = fit;
 
-/* create the signed PDF */
+/* create a multi-page PDF from the exact agreement shown on the page */
 function makePDF() {
   const d = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
-  const W = 210, M = 24;
-  d.setFillColor(241, 227, 195); d.rect(0, 0, W, 297, "F");
-  d.setDrawColor(74, 13, 24); d.setLineWidth(1); d.rect(9, 9, W - 18, 279);
-  d.setDrawColor(201, 160, 80); d.setLineWidth(.3); d.rect(12, 12, W - 24, 273);
+  const W = 210, H = 297, M = 20;
+  const bottom = 270;
+  let y = 25;
+
+  function frame() {
+    d.setFillColor(241, 227, 195);
+    d.rect(0, 0, W, H, "F");
+    d.setDrawColor(74, 13, 24);
+    d.setLineWidth(1);
+    d.rect(9, 9, W - 18, H - 18);
+    d.setDrawColor(201, 160, 80);
+    d.setLineWidth(.3);
+    d.rect(12, 12, W - 24, H - 24);
+  }
+
+  function cleanText(value) {
+    return String(value)
+      .replace(/[❤️💍🥺🌷🧸🫶🌙🎀]/gu, "")
+      .replace(/[’‘]/g, "'")
+      .replace(/[“”]/g, '"')
+      .replace(/[—–]/g, "-")
+      .replace(/…/g, "...")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function newPage() {
+    d.addPage();
+    frame();
+    y = 24;
+  }
+
+  frame();
   d.setTextColor(74, 13, 24);
-  d.setFont("times", "bold"); d.setFontSize(28); d.text("THE AGREEMENT", W / 2, 38, { align: "center" });
-  d.setFont("times", "normal"); d.setFontSize(12); d.text("Made with pure love", W / 2, 46, { align: "center" });
-  let y = 62;
-  const para = t => {
-    d.setFont("times", "normal"); d.setFontSize(13); d.setTextColor(59, 26, 20);
-    const ls = d.splitTextToSize(t, W - 2 * M); d.text(ls, M, y); y += ls.length * 6.6 + 4;
-  };
-  para(INTRO);
-  CLAUSES.forEach((c, i) => para((i + 1) + ".  " + c));
-  para(END);
-  y = Math.max(y + 14, 200);
-  const w = 78, h = w * cv.height / cv.width;
-  d.addImage(cv.toDataURL("image/png"), "PNG", M, y, w, h);
-  d.setDrawColor(59, 26, 20); d.setLineWidth(.4); d.line(M, y + h + 2, M + 80, y + h + 2);
-  d.setFont("times", "normal"); d.setFontSize(11); d.setTextColor(59, 26, 20);
-  d.text("Khushi, the Queen", M, y + h + 8);
-  d.text($("#date").textContent, W - M, y + h + 8, { align: "right" });
-  d.setFont("times", "bold"); d.setFontSize(12); d.setTextColor(74, 13, 24);
-  d.text("With pure love, always.", W / 2, 270, { align: "center" });
+  d.setFont("times", "bold");
+  d.setFontSize(22);
+  d.text("THE ROYAL AGREEMENT", W / 2, y, { align: "center" });
+  y += 9;
+  d.setFont("times", "italic");
+  d.setFontSize(10);
+  d.text("A lifelong contract between my Queen and her favourite human", W / 2, y, { align: "center" });
+  y += 12;
+
+  const paragraphs = [...document.querySelectorAll("#contract-copy > p")];
+  paragraphs.forEach((p, index) => {
+    const raw = cleanText(p.innerText || p.textContent);
+    if (!raw) return;
+
+    const isHeading = p.classList.contains("contract-heading") ||
+                      p.classList.contains("contract-title") ||
+                      p.classList.contains("dev");
+    const isSub = p.classList.contains("contract-subtitle");
+    d.setFont("times", isHeading ? "bold" : (isSub ? "italic" : "normal"));
+    d.setFontSize(isHeading ? 12 : (isSub ? 10 : 10.5));
+    d.setTextColor(isHeading ? 74 : 59, isHeading ? 13 : 26, isHeading ? 24 : 20);
+
+    const lines = d.splitTextToSize(raw, W - 2 * M);
+    const lineHeight = isHeading ? 6.2 : 5.1;
+    const blockHeight = lines.length * lineHeight + (isHeading ? 3.2 : 2.5);
+
+    if (y + blockHeight > bottom) newPage();
+    d.text(lines, M, y);
+    y += blockHeight;
+  });
+
+  // Keep the actual drawn signature on the final PDF page.
+  const sigWidth = 76;
+  const sigHeight = Math.min(28, sigWidth * cv.height / Math.max(cv.width, 1));
+  if (y + sigHeight + 24 > bottom) newPage();
+
+  y += 5;
+  d.addImage(cv.toDataURL("image/png"), "PNG", M, y, sigWidth, sigHeight);
+  y += sigHeight + 2;
+  d.setDrawColor(59, 26, 20);
+  d.setLineWidth(.4);
+  d.line(M, y, M + 80, y);
+  y += 6;
+  d.setFont("times", "normal");
+  d.setFontSize(10);
+  d.setTextColor(59, 26, 20);
+  d.text("The Queen's signature", M, y);
+  d.text($("#date").textContent, W - M, y, { align: "right" });
+
+  d.setFont("times", "italic");
+  d.setFontSize(10);
+  d.setTextColor(74, 13, 24);
+  d.text("With pure love, always.", W / 2, 282, { align: "center" });
+
   return d.output("blob");
 }
 
@@ -434,15 +614,15 @@ async function sendToMaharaj() {
     fileInput.files = transfer.files;
 
     $("#emailMessage").value =
-      "Khushi signed The Agreement on " + $("#date").textContent +
-      ". The signed PDF is attached as The-Agreement-signed.pdf.";
+       "Khushi signed the Royal Agreement on " + $("#date").textContent +
+      ". The complete signed agreement is attached as The-Agreement-signed.pdf.";
 
     // Native HTML form submission: POST + multipart/form-data.
     btn.textContent = "Sending PDF to your email...";
     form.submit();
 
     note.textContent =
-      "The form was submitted to FormSubmit in a new tab. Check its response, then check your Gmail Inbox and Spam.";
+       "Your browser submitted the signed PDF form to FormSubmit in a new tab. Check the FormSubmit response, then check Gmail Inbox and Spam. This message does not confirm email delivery.";
     btn.textContent = "Submitted to FormSubmit";
     btn.disabled = false;
 
