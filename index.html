@@ -1,493 +1,947 @@
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
 <meta charset="utf-8">
+
 <meta name="viewport" content="width=device-width,initial-scale=1">
+
 <meta name="theme-color" content="#3b0a12">
+
 <title>For my Queen</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
+
 <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
+
 :root{--cream:#f1e3c3;--maroon:#4a0d18;--ink:#1c0d0a;--gold:#e9c46a;--orange:#c4501f;--red:#b8352a}
+
 *{box-sizing:border-box;margin:0}
+
 body{font-family:Hind,"Noto Sans Devanagari",sans-serif;font-size:1.05rem;line-height:1.55;color:var(--cream);min-height:100svh;background:#3b0a12}
+
 .bg,.vig{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+
 .vig{background:radial-gradient(ellipse at 50% 45%,rgba(20,3,6,0) 30%,rgba(20,3,6,.7))}
+
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+
 button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
 h1,h2,.dev,.btn{font-family:"Rozha One",Georgia,serif;font-weight:400}
+
 h1,h2{line-height:1.08;text-transform:uppercase;font-size:clamp(1.6rem,6.5vw,2.2rem)}
+
 .dev{font-size:2.5rem;line-height:1.25}
+
 .scene{display:none;min-height:100svh;padding:1rem .8rem;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem}
+
 .scene.active{display:flex;animation:in .6s ease}
+
 @keyframes in{from{opacity:0}to{opacity:1}}
 
+
+
 /* poster + paper */
+
 .poster,.paper{width:min(430px,100%);border:3px solid var(--ink);box-shadow:7px 7px 0 rgba(0,0,0,.5);padding:0 1.5rem;display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center}
+
 .poster{--bg:var(--orange);--fg:var(--cream);color:var(--fg);background:radial-gradient(rgba(0,0,0,.1) 1px,transparent 1.3px) 0 0/5px 5px,var(--bg)}
+
 .ochre{--bg:#d49a2a;--fg:#3b0a12}
+
 .dark{--bg:#2a0a10}
+
 .paper{width:min(34rem,100%);color:#3b1a14;text-align:left;gap:0;background:radial-gradient(rgba(60,20,10,.07) 1px,transparent 1.3px) 0 0/5px 5px,var(--cream)}
+
 .band{display:block;flex:none;width:calc(100% + 3rem);height:34px;margin:0 -1.5rem}
+
 .pc{padding:1.4rem 0;width:100%}
+
 .poster>.pc,.poster>.body{padding:0}
+
 .body{display:flex;flex-direction:column;align-items:center;gap:1rem;padding:.4rem 0;width:100%}
+
 .btn{padding:.7rem 2rem;background:var(--cream);color:var(--maroon);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-size:1.05rem;transition:transform .1s,box-shadow .1s}
+
 .poster .btn{background:var(--fg);color:var(--bg)}
+
 .btn:hover:not(:disabled){transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+
 .btn:disabled{opacity:.45;cursor:default}
+
 .link{font-size:.9rem;text-decoration:underline;padding:.3rem}
 
-/* lock */
-.pair{display:flex;justify-content:center;gap:.9rem}
-.stamp{width:min(27vw,15.5svh,128px);background:var(--cream) padding-box;border:8px dotted var(--cream);padding:6px}
-.stamp:nth-child(1){transform:rotate(-3deg)}.stamp:nth-child(2){transform:rotate(3deg)}
-.stamp .in{background:#2b0a10;padding:8px 7px 5px;display:grid;justify-items:center;gap:2px}
-.stamp b{font:400 1.05rem/1.2 "Rozha One",serif;color:var(--gold)}
-.fr{position:relative;width:100%;aspect-ratio:1}
-.fr::before{content:"";position:absolute;inset:0;background:var(--gold);clip-path:url(#heart)}
-.fr img{position:absolute;inset:3%;width:94%;height:94%;object-fit:cover;background:#4a0d18;clip-path:url(#heart)}
-.typed{min-height:1.5em}
-#typed::after{content:"|";margin-left:2px;animation:bl 1s steps(1) infinite}
-@keyframes bl{50%{opacity:0}}
-.dots{display:flex;gap:1rem}
-.dot{width:14px;height:14px;border:2px solid var(--fg);border-radius:50%;font-style:normal;transition:background .2s}
-.dot.on{background:var(--gold)}
-.pad{--k:clamp(44px,8svh,60px);display:grid;grid-template-columns:repeat(3,var(--k));gap:clamp(.4rem,1.2svh,.7rem)}
-.pad button{height:var(--k);border-radius:50%;background:var(--cream);color:var(--maroon);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font-size:1.5rem;font-weight:600}
-.pad button:active{background:var(--gold)}
-.pad .go{color:var(--red)}
-.shake{animation:sh .45s}
-@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-#hint{min-height:1.2em;font-size:.9rem}
 
-#lock .poster{gap:clamp(.45rem,1.6svh,.9rem);padding-bottom:clamp(.8rem,2.2svh,1.2rem)}
-#lock h1{font-size:clamp(1.3rem,5.5vw,1.8rem)}
+
+/* lock */
+
+.pair{display:flex;justify-content:center;gap:.9rem}
+
+.stamp{width:min(27vw,15.5svh,128px);background:var(--cream) padding-box;border:8px dotted var(--cream);padding:6px}
+
+.stamp:nth-child(1){transform:rotate(-3deg)}.stamp:nth-child(2){transform:rotate(3deg)}
+
+.stamp .in{background:#2b0a10;padding:8px 7px 5px;display:grid;justify-items:center;gap:2px}
+
+.stamp b{font:400 1.05rem/1.2 "Rozha One",serif;color:var(--gold)}
+
+.fr{position:relative;width:100%;aspect-ratio:1}
+
+.fr::before{content:"";position:absolute;inset:0;background:var(--gold);clip-path:url(#heart)}
+
+.fr img{position:absolute;inset:3%;width:94%;height:94%;object-fit:cover;background:#4a0d18;clip-path:url(#heart)}
+
+.typed{min-height:1.5em}
+
+\#typed::after{content:"|";margin-left:2px;animation:bl 1s steps(1) infinite}
+
+@keyframes bl{50%{opacity:0}}
+
+.dots{display:flex;gap:1rem}
+
+.dot{width:14px;height:14px;border:2px solid var(--fg);border-radius:50%;font-style:normal;transition:background .2s}
+
+.dot.on{background:var(--gold)}
+
+.pad{--k:clamp(44px,8svh,60px);display:grid;grid-template-columns:repeat(3,var(--k));gap:clamp(.4rem,1.2svh,.7rem)}
+
+.pad button{height:var(--k);border-radius:50%;background:var(--cream);color:var(--maroon);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font-size:1.5rem;font-weight:600}
+
+.pad button:active{background:var(--gold)}
+
+.pad .go{color:var(--red)}
+
+.shake{animation:sh .45s}
+
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+\#hint{min-height:1.2em;font-size:.9rem}
+
+
+
+\#lock .poster{gap:clamp(.45rem,1.6svh,.9rem);padding-bottom:clamp(.8rem,2.2svh,1.2rem)}
+
+\#lock h1{font-size:clamp(1.3rem,5.5vw,1.8rem)}
+
 .note{font-size:.95rem;background:var(--cream);color:var(--maroon);border:2px solid var(--ink);padding:.35rem .8rem;text-align:center}
+
 .note:empty{display:none}
 
+
+
 /* welcome */
+
 .lotus{width:170px;height:auto}
 
+
+
 /* music */
+
 .yfr{width:100%;aspect-ratio:16/9;border:3px solid var(--cream);background:#000}
+
 .yfr iframe{width:100%;height:100%;display:block}
-#list{list-style:none;padding:0;width:100%;text-align:left}
-#list li{border-bottom:1px solid rgba(241,227,195,.28)}
-#list button{width:100%;padding:.7rem .2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;text-align:left}
-#list b{font-weight:600}
-#list span{font-size:.85rem;opacity:.7;text-align:right}
-#list li.on b::before{content:"";display:inline-block;width:9px;height:9px;margin-right:.6rem;background:var(--gold);transform:rotate(45deg)}
-#yfail a{color:var(--gold)}
+
+\#list{list-style:none;padding:0;width:100%;text-align:left}
+
+\#list li{border-bottom:1px solid rgba(241,227,195,.28)}
+
+\#list button{width:100%;padding:.7rem .2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;text-align:left}
+
+\#list b{font-weight:600}
+
+\#list span{font-size:.85rem;opacity:.7;text-align:right}
+
+\#list li.on b::before{content:"";display:inline-block;width:9px;height:9px;margin-right:.6rem;background:var(--gold);transform:rotate(45deg)}
+
+\#yfail a{color:var(--gold)}
+
+
 
 /* letter + contract */
+
 .paper .to{font:400 1.7rem/1.2 "Rozha One",serif;color:var(--maroon)}
+
 .paper h2{color:var(--maroon);font-size:1.7rem;text-transform:none}
+
 .paper .dev{color:var(--maroon);line-height:1.1}
+
 .paper p+p{margin-top:.9rem}
+
 .paper .sign{text-align:right;color:var(--maroon);font-weight:600;margin-top:1.2rem}
+
 .paper ol{padding-left:1.3rem;margin:.9rem 0}
+
 .paper li{margin-top:.45rem;padding-left:.2rem}
+
 .paper li::marker{color:var(--red);font-weight:600}
-#sigwrap{position:relative;height:120px;margin-top:1.1rem;border-bottom:1.5px solid #3b1a14}
-#sig{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
-#sigwrap .ph{position:absolute;left:0;bottom:.5rem;opacity:.55;font-size:.9rem;pointer-events:none;transition:opacity .2s}
-#sigwrap.signed .ph{opacity:0}
+
+\#sigwrap{position:relative;height:120px;margin-top:1.1rem;border-bottom:1.5px solid #3b1a14}
+
+\#sig{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+
+\#sigwrap .ph{position:absolute;left:0;bottom:.5rem;opacity:.55;font-size:.9rem;pointer-events:none;transition:opacity .2s}
+
+\#sigwrap.signed .ph{opacity:0}
+
 .meta{display:flex;justify-content:space-between;align-items:center;margin-top:.4rem;font-size:.9rem}
+
 .meta .link{color:var(--maroon)}
 
+
+
 /* ending */
+
 .modal{position:fixed;inset:0;display:none;place-items:center;padding:1.2rem;background:rgba(20,4,6,.82);z-index:5}
+
 .modal.open{display:grid;animation:in .5s}
-#fx{position:fixed;inset:0;pointer-events:none;z-index:6}
+
+\#fx{position:fixed;inset:0;pointer-events:none;z-index:6}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
 </style>
+
 </head>
+
 <body>
 
+
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+
 <defs>
+
 <clipPath id="heart" clipPathUnits="objectBoundingBox"><path d="M0.5,1 C0.12,0.72 0,0.46 0,0.28 C0,0.11 0.12,0 0.27,0 C0.38,0 0.46,0.06 0.5,0.15 C0.54,0.06 0.62,0 0.73,0 C0.88,0 1,0.11 1,0.28 C1,0.46 0.88,0.72 0.5,1Z"/></clipPath>
+
 <pattern id="rug" width="80" height="80" patternUnits="userSpaceOnUse">
+
   <rect width="80" height="80" fill="#4a0d18"/>
+
   <path d="M40 6L74 40L40 74L6 40Z" fill="none" stroke="#a8742f" stroke-width="1.2" opacity=".75"/>
+
   <path d="M40 18L62 40L40 62L18 40Z" fill="#6b1522" stroke="#a8742f"/>
+
   <path d="M40 0V6M40 74V80M0 40H6M74 40H80" stroke="#a8742f"/>
+
   <circle cx="40" cy="40" r="4" fill="#d49a2a"/>
+
   <g fill="#a8742f"><circle cx="0" cy="0" r="3"/><circle cx="80" cy="0" r="3"/><circle cx="0" cy="80" r="3"/><circle cx="80" cy="80" r="3"/></g>
+
 </pattern>
+
 <pattern id="bud" width="40" height="34" patternUnits="userSpaceOnUse">
+
   <rect width="40" height="34" fill="#22251c"/>
+
   <path d="M0 4H40M0 30H40" stroke="#e9c46a" stroke-width="1" stroke-dasharray="1.5 3.5"/>
+
   <path d="M20 8C14 12 14 21 20 26C26 21 26 12 20 8Z" fill="#b8352a" stroke="#e9c46a" stroke-width=".8"/>
+
   <path d="M20 26C12 25 9 21 8 17C14 18 18 21 20 26ZM20 26C28 25 31 21 32 17C26 18 22 21 20 26Z" fill="#5d7a4c"/>
+
 </pattern>
+
 <path id="pt" d="M0 0C-15-12-13-34 0-46C13-34 15-12 0 0Z"/>
+
 <symbol id="lotus" viewBox="-62 -52 124 62">
+
   <ellipse cx="0" cy="4" rx="58" ry="5" fill="#3d5a40"/>
+
   <g fill="#8f2018" stroke="#e9c46a"><use href="#pt" transform="rotate(-64)"/><use href="#pt" transform="rotate(64)"/></g>
+
   <g fill="#b8352a" stroke="#e9c46a"><use href="#pt" transform="rotate(-34)"/><use href="#pt" transform="rotate(34)"/></g>
+
   <use href="#pt" fill="#d4552e" stroke="#e9c46a"/>
+
 </symbol>
+
 </defs>
+
 </svg>
+
 <svg class="bg" aria-hidden="true"><rect width="100%" height="100%" fill="url(#rug)"/></svg>
+
 <div class="vig"></div>
 
+
+
 <!-- 1. SECRET CODE -->
+
 <section class="scene active" id="lock">
+
   <div class="poster">
+
     <svg class="band"><rect width="100%" height="100%" fill="url(#bud)"/></svg>
+
     <div class="pair">
+
       <div class="stamp"><div class="in"><div class="fr"><img src="maharaj.png" alt="Me"></div><b>मैं</b></div></div>
+
       <div class="stamp"><div class="in"><div class="fr"><img src="queen.png" alt="You"></div><b>तुम</b></div></div>
+
     </div>
+
     <p class="typed"><span id="typed"></span></p>
+
     <h1>Enter our secret code</h1>
+
     <div class="dots" id="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+
     <p id="hint"></p>
+
     <div class="pad" id="pad"></div>
+
   </div>
+
 </section>
+
+
 
 <!-- 2. WELCOME -->
+
 <section class="scene" id="welcome">
+
   <div class="poster ochre">
+
     <svg class="band"><rect width="100%" height="100%" fill="url(#bud)"/></svg>
+
     <div class="body">
+
       <p class="dev">मेरी रानी</p>
+
         <img src="queen.png" width="190"></svg>
+
       <h1>For my Queen</h1>
+
       <p>Some things are made with care. This one was made with pure love.</p>
+
       <button class="btn" data-go="music">Enter</button>
+
     </div>
+
     <svg class="band"><rect width="100%" height="100%" fill="url(#bud)"/></svg>
+
   </div>
+
 </section>
+
+
 
 <!-- 3. MUSIC -->
+
 <section class="scene" id="music">
+
   <div class="poster dark">
+
     <svg class="band"><rect width="100%" height="100%" fill="url(#bud)"/></svg>
+
     <div class="body">
+
       <p class="dev">हमारे गाने</p>
+
       <h2>Songs that sound like us</h2>
+
       <div class="yfr"><div id="yt"></div></div>
+
       <ul id="list"></ul>
+
       <p id="yfail" hidden>Can't play here? <a id="ylink" target="_blank" rel="noopener">Open this song on YouTube</a></p>
+
       <button class="btn" data-go="letter">Continue</button>
+
     </div>
+
     <svg class="band"><rect width="100%" height="100%" fill="url(#bud)"/></svg>
+
   </div>
+
 </section>
+
+
 
 <!-- 4. LETTER -->
+
 <section class="scene" id="letter">
+
   <div class="paper">
+
     <svg class="band"><rect width="100%" height="100%" fill="url(#bud)"/></svg>
+
     <div class="pc">
+
       <p class="dev">चिट्ठी</p>
+
       <p class="to">My Queen,</p>
+
       <p>There is a quiet grace in the way you carry yourself, and a strength in your softness that I admire more with every day. You turn ordinary moments into something worth remembering.</p>
+
       <p>I don't love you loudly, or for a season. I love you the steady way, the kind that stays, that chooses you again each morning. Whatever I build, I want it to be a place where you are respected, protected and adored.</p>
+
       <p>A queen is not made by a crown, but by how she makes others feel. You make me feel at home.</p>
+
       <p class="sign">Yours, always.</p>
+
     </div>
+
     <svg class="band"><rect width="100%" height="100%" fill="url(#bud)"/></svg>
+
   </div>
+
   <button class="btn" data-go="contract">Continue</button>
+
 </section>
+
+
 
 <!-- 5. CONTRACT -->
+
 <section class="scene" id="contract">
+
   <div class="paper">
+
     <svg class="band"><rect width="100%" height="100%" fill="url(#bud)"/></svg>
+
     <div class="pc">
+
       <p class="dev">इकरारनामा</p>
+
       <h2>The Agreement</h2>
+
       <p>Please read carefully, my Queen.</p>
+
       <p id="c-intro"></p>
+
       <ol id="c-list"></ol>
+
       <p id="c-end"></p>
+
       <div id="sigwrap"><canvas id="sig" aria-label="Signature area"></canvas><span class="ph">Sign here</span></div>
+
       <div class="meta"><span id="date"></span><button class="link" id="clear">Clear</button></div>
+
     </div>
+
     <svg class="band"><rect width="100%" height="100%" fill="url(#bud)"/></svg>
+
   </div>
+
   <button class="btn" id="finish" disabled>Send to Maharaj</button>
+
   <p class="note" id="sendnote" role="status"></p>
+
 </section>
 
+
+
 <!-- ENDING POP-UP -->
+
 <div class="modal" id="end" role="dialog" aria-modal="true" aria-labelledby="et">
+
   <div class="poster">
+
     <svg class="band"><rect width="100%" height="100%" fill="url(#bud)"/></svg>
+
     <div class="body">
+
       <p class="dev">हमेशा के लिए</p>
+
       <h2 id="et">It's official.</h2>
+
       <p>Signed, sealed and loved. Long may you reign, my Queen. With pure love, always.</p>
+
       <button class="btn" id="close">Close</button>
+
     </div>
+
     <svg class="band"><rect width="100%" height="100%" fill="url(#bud)"/></svg>
+
   </div>
+
 </div>
+
 <canvas id="fx"></canvas>
 
-<!-- Hidden multipart form + iframe so FormSubmit attaches the real PDF file -->
-<iframe name="mail_frame" id="mail_frame" style="display:none" aria-hidden="true"></iframe>
-<form id="mail_form" method="POST" enctype="multipart/form-data" target="mail_frame" style="display:none" aria-hidden="true">
-  <input type="hidden" name="_subject" value="Khushi signed The Agreement">
-  <input type="hidden" name="_captcha" value="false">
-  <input type="hidden" name="_template" value="table">
-  <input type="hidden" name="Date_Signed" id="f_date">
-  <input type="hidden" name="Summary" id="f_summary">
-  <input type="hidden" name="Clauses" id="f_clauses">
-  <input type="file" name="attachment" id="f_pdf" accept="application/pdf">
-</form>
+
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
 <script>
+
 /* ===== EDIT THESE ===== */
+
 const CODE = "1909"; // the 4-digit secret code
-const MAHARAJ_EMAIL = "mahadevshenil@gmail.com"; // the email address that receives the signed PDF
+
+const FORMSUBMIT_URL = "https://formsubmit.co/39a6fe39e770ebaab027019cc5b2b407"; // activated FormSubmit endpoint; delivers to mahadevshenil@gmail.com
+
 const INTRO = "This agreement is made between Khushi, the Queen, and the one who adores her.";
+
 const CLAUSES = [
+
   "She shall remain his favourite person, today and always.",
+
   "She shall stay by his side through the good chapters and the difficult ones.",
+
   "She shall share the last bite of every dessert, without negotiation.",
+
   "She shall tell him when he is being silly, and forgive him a little faster than he deserves.",
+
   "She shall always abide by him, and he shall always deserve it."
+
 ];
+
 const END = "In return, he promises to love her without conditions, for as long as time allows.";
+
 /* Songs play from YouTube. To add one, paste the ID from its link: youtube.com/watch?v=THIS_PART */
+
 const SONGS = [
+
   { title: "Perfect",      artist: "Ed Sheeran",                     id: "2Vv-BfVoq4g" },
+
   { title: "Golden Brown", artist: "The Stranglers",                 id: "UZJFFStQemI" },
+
   { title: "Gehra Hua",    artist: "Arijit Singh, Shashwat Sachdev", id: "i1o1p_DD6TU" }
+
 ];
+
 /* ====================== */
 
+
+
 const $ = s => document.querySelector(s);
+
 const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
+
+
 function go(id) {
+
   document.querySelectorAll(".scene").forEach(s => s.classList.toggle("active", s.id === id));
+
   scrollTo(0, 0);
+
   if (id === "contract") openContract();
+
 }
+
 document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
 
+
+
 /* typing text */
+
 const lines = ["Hello, my Queen…", "A little something, made with pure love.", "Only you hold the key."];
+
 let li = 0, ci = 0, del = false;
+
 function type() {
+
   const l = lines[li];
+
   $("#typed").textContent = l.slice(0, ci);
+
   if (!del && ci < l.length) { ci++; setTimeout(type, 90); }
+
   else if (!del) { del = true; setTimeout(type, 1500); }
+
   else if (ci > 0) { ci--; setTimeout(type, 40); }
+
   else { del = false; li = (li + 1) % lines.length; setTimeout(type, 400); }
+
 }
+
 still ? $("#typed").textContent = lines[0] : type();
 
+
+
 /* keypad */
+
 let entered = "";
+
 const dots = [...document.querySelectorAll(".dot")];
+
 ["1","2","3","4","5","6","7","8","9","del","0","ok"].forEach(k => {
+
   const b = document.createElement("button");
+
   b.textContent = k === "del" ? "⌫" : k === "ok" ? "♥" : k;
+
   b.setAttribute("aria-label", k === "del" ? "Delete" : k === "ok" ? "Enter" : k);
+
   if (k === "ok") b.className = "go";
+
   b.onclick = () => press(k);
+
   $("#pad").appendChild(b);
+
 });
+
 function draw() { dots.forEach((d, i) => d.classList.toggle("on", i < entered.length)); }
+
 function press(k) {
+
   $("#hint").textContent = "";
+
   if (k === "del") entered = entered.slice(0, -1);
+
   else if (k === "ok") { submit(); return; }
+
   else if (entered.length < 4) entered += k;
+
   draw();
+
   if (entered.length === 4 && k !== "del") setTimeout(submit, 250);
+
 }
+
 function submit() {
+
   if (entered.length < 4) return;
+
   if (entered === CODE) go("welcome");
+
   else {
+
     $("#dots").classList.add("shake");
+
     $("#hint").textContent = "That isn't our code, my Queen. Try again.";
+
     setTimeout(() => $("#dots").classList.remove("shake"), 500);
+
   }
+
   entered = ""; draw();
+
 }
+
 addEventListener("keydown", e => {
+
   if (!$("#lock").classList.contains("active")) return;
+
   if (/^[0-9]$/.test(e.key)) press(e.key);
+
   else if (e.key === "Backspace") press("del");
+
   else if (e.key === "Enter") press("ok");
+
 });
+
+
 
 /* music (YouTube) */
+
 let yt, ready = false, cur = 0;
+
 SONGS.forEach((s, i) => {
+
   const li = document.createElement("li");
+
   li.innerHTML = "<button><b></b><span></span></button>";
+
   li.querySelector("b").textContent = s.title;
+
   li.querySelector("span").textContent = s.artist;
+
   li.firstChild.onclick = () => pick(i);
+
   $("#list").appendChild(li);
+
 });
+
 function mark() { [...$("#list").children].forEach((li, n) => li.classList.toggle("on", n === cur)); }
+
 function fail() { $("#yfail").hidden = false; $("#ylink").href = "https://youtu.be/" + SONGS[cur].id; }
+
 function pick(i) {
+
   cur = (i + SONGS.length) % SONGS.length;
+
   $("#yfail").hidden = true; mark();
+
   ready ? yt.loadVideoById(SONGS[cur].id) : fail();
+
 }
+
 window.onYouTubeIframeAPIReady = () => {
+
   yt = new YT.Player("yt", {
+
     videoId: SONGS[0].id,
+
     playerVars: { rel: 0, playsinline: 1, modestbranding: 1 },
+
     events: {
+
       onReady: () => { ready = true; },
+
       onStateChange: e => { if (e.data === 0) pick(cur + 1); },
+
       onError: fail
+
     }
+
   });
+
 };
+
 mark();
+
 const tag = document.createElement("script");
+
 tag.src = "https://www.youtube.com/iframe_api";
+
 document.head.appendChild(tag);
 
+
+
 /* contract + signature */
+
 $("#c-intro").textContent = INTRO;
+
 $("#c-end").textContent = END;
+
 CLAUSES.forEach(c => { const l = document.createElement("li"); l.textContent = c; $("#c-list").appendChild(l); });
+
 const cv = $("#sig"), cx = cv.getContext("2d");
+
 let inking = false, ink = 0;
+
 function fit() {
+
   const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1;
+
   cv.width = r.width * d; cv.height = r.height * d;
+
   cx.setTransform(d, 0, 0, d, 0, 0);
+
   cx.lineWidth = 2.4; cx.lineCap = "round"; cx.lineJoin = "round"; cx.strokeStyle = "#3b0a12";
+
   ink = 0; $("#sigwrap").classList.remove("signed"); $("#finish").disabled = true; $("#finish").textContent = "Send to Maharaj";
+
 }
+
 function openContract() {
+
   $("#date").textContent = new Date().toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
+
   fit();
+
 }
+
 function at(e) { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+
 cv.onpointerdown = e => {
+
   inking = true; cv.setPointerCapture(e.pointerId);
+
   const [x, y] = at(e); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + .1, y + .1); cx.stroke();
+
 };
+
 cv.onpointermove = e => {
+
   if (!inking) return;
+
   const [x, y] = at(e); cx.lineTo(x, y); cx.stroke(); cx.beginPath(); cx.moveTo(x, y);
+
   if (++ink > 14) { $("#sigwrap").classList.add("signed"); $("#finish").disabled = false; }
+
 };
+
 cv.onpointerup = cv.onpointercancel = () => { inking = false; };
+
 $("#clear").onclick = fit;
 
-/* ending + email delivery with PDF attachment */
+
+
+/* ending */
+
 function makePDF() {
+
   const d = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
+
   const W = 210, M = 24;
+
   d.setFillColor(241, 227, 195); d.rect(0, 0, W, 297, "F");
+
   d.setDrawColor(74, 13, 24); d.setLineWidth(1); d.rect(9, 9, W - 18, 279);
+
   d.setDrawColor(201, 160, 80); d.setLineWidth(.3); d.rect(12, 12, W - 24, 273);
+
   d.setTextColor(74, 13, 24);
+
   d.setFont("times", "bold"); d.setFontSize(28); d.text("THE AGREEMENT", W / 2, 38, { align: "center" });
+
   d.setFont("times", "normal"); d.setFontSize(12); d.text("Made with pure love", W / 2, 46, { align: "center" });
+
   let y = 62;
+
   const para = t => {
+
     d.setFont("times", "normal"); d.setFontSize(13); d.setTextColor(59, 26, 20);
+
     const ls = d.splitTextToSize(t, W - 2 * M); d.text(ls, M, y); y += ls.length * 6.6 + 4;
+
   };
+
   para(INTRO);
+
   CLAUSES.forEach((c, i) => para((i + 1) + ".  " + c));
+
   para(END);
+
   y = Math.max(y + 14, 200);
+
   const w = 78, h = w * cv.height / cv.width;
+
   d.addImage(cv.toDataURL("image/png"), "PNG", M, y, w, h);
+
   d.setDrawColor(59, 26, 20); d.setLineWidth(.4); d.line(M, y + h + 2, M + 80, y + h + 2);
+
   d.setFont("times", "normal"); d.setFontSize(11); d.setTextColor(59, 26, 20);
+
   d.text("Khushi, the Queen", M, y + h + 8);
+
   d.text($("#date").textContent, W - M, y + h + 8, { align: "right" });
+
   d.setFont("times", "bold"); d.setFontSize(12); d.setTextColor(74, 13, 24);
+
   d.text("With pure love, always.", W / 2, 270, { align: "center" });
+
   return d.output("blob");
+
 }
 
-function sendToMaharaj() {
-  const btn = $("#finish"), note = $("#sendnote");
-  note.textContent = "";
-  if (!MAHARAJ_EMAIL || !MAHARAJ_EMAIL.includes("@")) {
-    note.textContent = "Add a valid email address in MAHARAJ_EMAIL first.";
-    return;
-  }
+async function sendToMaharaj() {
+  const btn = $("#finish");
+  const note = $("#sendnote");
 
+  note.textContent = "";
   btn.disabled = true;
-  btn.textContent = "Sending…";
+  btn.textContent = "Preparing PDF...";
 
   try {
-    const signedDate = $("#date").textContent || new Date().toLocaleDateString();
+    // Create the signed PDF from the agreement and signature canvas.
     const pdfBlob = makePDF();
-    const pdfFile = new File([pdfBlob], "The-Agreement-signed.pdf", { type: "application/pdf" });
+    const pdfFile = new File(
+      [pdfBlob],
+      "The-Agreement-signed.pdf",
+      { type: "application/pdf" }
+    );
 
-    const dt = new DataTransfer();
-    dt.items.add(pdfFile);
+    // FormSubmit file uploads require a real multipart/form-data form POST.
+    const fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.name = "attachment";
+    const transfer = new DataTransfer();
+    transfer.items.add(pdfFile);
+    fileInput.files = transfer.files;
 
-    const form = $("#mail_form");
-    const frame = $("#mail_frame");
-    form.action = "https://formsubmit.co/" + encodeURIComponent(MAHARAJ_EMAIL);
-    $("#f_date").value = signedDate;
-    $("#f_summary").value = "Khushi signed The Agreement on " + signedDate + ".";
-    $("#f_clauses").value = CLAUSES.map((c, idx) => (idx + 1) + ". " + c).join("\n");
-    $("#f_pdf").files = dt.files;
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = FORMSUBMIT_URL;
+    form.enctype = "multipart/form-data";
+    form.target = "formsubmit-frame";
+    form.style.display = "none";
 
-    let done = false;
-    const finishUI = () => {
-      if (done) return;
-      done = true;
-      btn.textContent = "Sent";
-      $("#end").classList.add("open");
-      if (!still) dust();
+    const addField = (name, value) => {
+      const field = document.createElement("input");
+      field.type = "hidden";
+      field.name = name;
+      field.value = value;
+      form.appendChild(field);
     };
 
-    frame.onload = finishUI;
+    addField("_subject", "Khushi signed The Agreement");
+    addField("_captcha", "false");
+    addField(
+      "message",
+      "Khushi signed The Agreement on " + $("#date").textContent +
+      ". The signed PDF is attached."
+    );
+    form.appendChild(fileInput);
+
+    let frame = document.querySelector('iframe[name="formsubmit-frame"]');
+    if (!frame) {
+      frame = document.createElement("iframe");
+      frame.name = "formsubmit-frame";
+      frame.style.display = "none";
+      document.body.appendChild(frame);
+    }
+
+    document.body.appendChild(form);
+    btn.textContent = "Submitting...";
     form.submit();
-    setTimeout(finishUI, 2500);
-  } catch (e) {
+    form.remove();
+
+    // The browser cannot read FormSubmit's cross-origin iframe response.
+    // This means submitted, not a guarantee that the email reached the inbox.
+    btn.textContent = "Submitted";
+    note.textContent =
+      "PDF submitted to FormSubmit. Check mahadevshenil@gmail.com, including Spam. If it does not arrive, check the FormSubmit response/activation and try again.";
+    $("#end").classList.add("open");
+    if (!still) dust();
+
+  } catch (error) {
+    console.error("PDF email submission error:", error);
     btn.disabled = false;
     btn.textContent = "Send to Maharaj";
-    note.textContent = "Couldn't send just now. Check the connection and try again.";
+    note.textContent =
+      "Could not submit the PDF. Please try again in a supported browser.";
   }
 }
-
 $("#finish").onclick = sendToMaharaj;
+
 $("#close").onclick = () => $("#end").classList.remove("open");
+
 function dust() {
+
   const c = $("#fx"), x = c.getContext("2d");
+
   c.width = innerWidth; c.height = innerHeight;
+
   const cols = ["#e9c46a", "#f1e3c3", "#c4501f", "#b8352a", "#5d7a4c"];
+
   const p = Array.from({ length: 130 }, () => ({
+
     x: Math.random() * c.width, y: -20 - Math.random() * c.height * .7,
+
     s: 3 + Math.random() * 5, vx: -.6 + Math.random() * 1.2, vy: 1.5 + Math.random() * 2.5,
+
     r: Math.random() * 6, vr: -.12 + Math.random() * .24, c: cols[Math.random() * 5 | 0]
+
   }));
+
   let f = 0;
+
   (function tick() {
+
     x.clearRect(0, 0, c.width, c.height);
+
     p.forEach(q => {
+
       q.x += q.vx; q.y += q.vy; q.r += q.vr;
+
       x.save(); x.translate(q.x, q.y); x.rotate(q.r);
+
       x.fillStyle = q.c; x.fillRect(-q.s / 2, -q.s, q.s, q.s * 2); x.restore();
+
     });
+
     if (++f < 420) requestAnimationFrame(tick); else x.clearRect(0, 0, c.width, c.height);
+
   })();
+
 }
+
 </script>
+
 </body>
+
 </html>
+
+
